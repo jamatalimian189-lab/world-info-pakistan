@@ -1,0 +1,24 @@
+ورلڈ انفارمیشن پاکستان — آن لائن ایڈمن
+
+1) اس ZIP کو Netlify میں نئی سائٹ کے طور پر Deploy کریں۔ بہتر ہے GitHub سے جوڑ کر یہ فولڈر اپ لوڈ کریں؛ Netlify CLI کے ذریعے بھی Deploy ہو سکتا ہے۔
+2) Netlify سائٹ کھولیں: Site configuration / Site settings > Environment variables > Add a variable
+   نام: ADMIN_PASSWORD
+   قدر: اپنا مضبوط، منفرد پاس ورڈ رکھیں۔ اسے کسی کو نہ بھیجیں۔ یہ پاس ورڈ HTML میں نہیں بلکہ Netlify کے سرور پر محفوظ ہوگا۔
+3) Environment variable محفوظ کرنے کے بعد سائٹ کو دوبارہ Deploy کریں تاکہ Function اسے پڑھ سکے۔
+4) عام ویب سائٹ: آپ کا Netlify URL
+   خفیہ ایڈمن صفحہ: اپنے URL کے آخر میں /?admin=1 لگائیں۔ مثال: https://your-site.netlify.app/?admin=1
+5) ایڈمن صفحے میں وہی ADMIN_PASSWORD درج کریں جو Netlify میں رکھا تھا۔ پھر مجھ سے لیا ہوا اپڈیٹ کوڈ بڑے خانے میں پیسٹ کرکے شائع کریں۔
+6) ویب سائٹ میں تبدیلی دکھانے کے لیے صفحہ Refresh کریں۔
+
+AI اپڈیٹ کوڈ کی مثال:
+{
+  "site": "WIP1",
+  "changes": [
+    {"type":"replaceText","find":"پرانا جملہ","replace":"نیا جملہ"},
+    {"type":"appendSection","title":"نیا عنوان","text":"یہاں نئی معلومات"},
+    {"type":"addImage","url":"https://example.com/photo.jpg","alt":"تصویر کی وضاحت"},
+    {"type":"setPageTitle","text":"نیا ویب سائٹ نام"}
+  ]
+}
+
+اہم: پاس ورڈ مجھے یا کسی اور کو نہ بھیجیں۔ پاس ورڈ بھول جائیں تو Netlify میں Environment variables سے نیا پاس ورڈ مقرر کریں اور دوبارہ Deploy کریں۔ صرف Netlify پر ZIP کو drag/drop کر کے یہ Functions نہیں چلیں گے؛ اسے Netlify Functions کے ساتھ Deploy کرنا ضروری ہے۔

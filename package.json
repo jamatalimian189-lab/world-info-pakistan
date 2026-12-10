@@ -1,0 +1,8 @@
+{
+  "name": "world-info-pakistan-online-admin",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}
