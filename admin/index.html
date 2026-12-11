@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10243a">
+  <title>ایڈمن | World Info Pakistan</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div><strong class="brand" lang="en" dir="ltr">World Info Pakistan</strong><p>ادارتی انتظام</p></div>
+      <a class="button outline" href="/">ویب سائٹ پر واپس جائیں</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="status" class="status" role="status">ایڈمن سیشن کی جانچ ہو رہی ہے…</p>
+    <section id="login" class="surface login" aria-labelledby="login-title" hidden>
+      <span class="eyebrow">صرف ویب سائٹ کے مالک کے لیے</span>
+      <h1 id="login-title">ایڈمن لاگ اِن</h1>
+      <p id="login-help" class="muted">ادارتی پینل کھولنے کے لیے اپنا پاس ورڈ درج کریں۔</p>
+      <form id="login-form" method="post">
+        <label for="password">پاس ورڈ</label>
+        <input id="password" type="password" autocomplete="current-password" dir="ltr" maxlength="256" required>
+        <div class="actions">
+          <button id="login-button" class="button primary" type="submit">لاگ اِن کریں</button>
+          <button id="recovery-button" class="button subtle" type="button">پاس ورڈ بھول گئے؟</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="panel" aria-labelledby="panel-title" hidden>
+      <div class="panel-heading">
+        <div><span class="eyebrow">World Info Pakistan</span><h1 id="panel-title">ایڈمن پینل</h1><p class="muted">خبریں، مضامین اور معلومات لکھیں اور شائع کریں۔</p></div>
+        <button id="logout" type="button" class="button subtle">لاگ آؤٹ</button>
+      </div>
+      <div class="workspace">
+        <section class="surface library" aria-labelledby="library-title">
+          <div class="split"><h2 id="library-title">تحریریں</h2><button id="new-post" type="button" class="button subtle">＋ نئی تحریر</button></div>
+          <ul id="post-list"></ul>
+          <p id="empty" class="muted">ابھی کوئی تحریر نہیں۔ اپنی پہلی خبر یا مضمون لکھیں۔</p>
+        </section>
+        <section class="surface editor" aria-labelledby="editor-title">
+          <div class="split"><h2 id="editor-title">نئی تحریر</h2><span id="post-badge" class="badge" hidden></span></div>
+          <form id="post-form" method="post">
+            <label for="kind">قسم</label>
+            <select id="kind"><option value="news">خبر</option><option value="article">مضمون</option><option value="information">معلومات</option></select>
+            <label for="title">عنوان</label>
+            <input id="title" type="text" dir="auto" maxlength="180" required>
+            <label for="body">متن</label>
+            <textarea id="body" dir="auto" rows="9" maxlength="12000" required></textarea>
+            <p class="muted hint">مسودہ صرف آپ کو نظر آئے گا۔ شائع کرنے پر تحریر ویب سائٹ پر دکھائی دے گی۔</p>
+            <div class="actions">
+              <button class="button subtle" type="submit" value="draft">مسودہ محفوظ کریں</button>
+              <button class="button primary" type="submit" value="publish">شائع کریں</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <details id="legacy" class="surface legacy">
+        <summary>ویب سائٹ کی پرانی تبدیلیاں · JSON اپڈیٹ کوڈ</summary>
+        <p class="muted">عنوان، موجودہ متن، تصویر یا پرانے سیکشن میں تبدیلی کے لیے محفوظ شدہ کوڈ دیکھیں۔</p>
+        <form id="legacy-form" method="post">
+          <label for="legacy-code">اپڈیٹ کوڈ</label>
+          <textarea id="legacy-code" rows="8" dir="ltr" spellcheck="false" required disabled></textarea>
+          <button id="legacy-publish" class="button subtle" type="submit" disabled>کوڈ شائع کریں</button>
+          <p id="legacy-status" class="muted" role="status"></p>
+        </form>
+      </details>
+    </section>
+    <noscript>ایڈمن پینل کھولنے کے لیے JavaScript فعال کریں۔</noscript>
+  </main>
+</body>
+</html>
