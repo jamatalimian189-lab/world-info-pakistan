@@ -14,7 +14,6 @@ const errors = {
   conflict: 'یہ تحریر دوسری جگہ سے بدل گئی ہے۔ اپنا نیا متن محفوظ کر لیں، پھر صفحہ دوبارہ کھولیں۔',
   invalid: 'تمام مطلوبہ خانے درست طریقے سے پُر کریں۔',
   legacy: 'اپڈیٹ کوڈ درست نہیں۔',
-  link: 'یہ دعوت یا پاس ورڈ کا لنک درست نہیں یا اس کی میعاد ختم ہو گئی ہے۔',
 };
 
 let posts = [];
@@ -23,10 +22,7 @@ let legacyLoaded = false;
 let legacyLoading = false;
 let postBusy = false;
 let sessionVersion = 0;
-const parameters = new URLSearchParams(location.hash.slice(1));
-let callback = parameters.get('invite_token') ? { action: 'accept-invite', token: parameters.get('invite_token') } :
-  parameters.get('recovery_token') ? { action: 'reset-password', token: parameters.get('recovery_token') } : null;
-if (callback) history.replaceState(null, '', location.pathname);
+if (location.hash) history.replaceState(null, '', location.pathname);
 try {
   document.documentElement.classList.toggle('dark', localStorage.getItem('wip_dark') === '1');
 } catch {}
@@ -107,13 +103,6 @@ function showLogin() {
   legacyPublish.disabled = true;
   legacyStatus.textContent = '';
   password.value = '';
-  password.minLength = callback ? 12 : 1;
-  password.autocomplete = callback ? 'new-password' : 'current-password';
-  find('login-title').textContent = callback ? 'نیا پاس ورڈ مقرر کریں' : 'ایڈمن لاگ اِن';
-  find('login-help').textContent = callback ? 'کم از کم 12 حروف کا مضبوط پاس ورڈ منتخب کریں۔' :
-    'ادارتی پینل کھولنے کے لیے اپنا پاس ورڈ درج کریں۔';
-  find('login-button').textContent = callback ? 'پاس ورڈ محفوظ کریں' : 'لاگ اِن کریں';
-  find('recovery-button').hidden = Boolean(callback);
   find('login').hidden = false;
   password.focus();
 }
@@ -137,13 +126,6 @@ find('login-form').addEventListener('submit', async (event) => {
   try {
     const entered = password.value;
     password.value = '';
-    if (callback) {
-      await api('auth', { ...callback, password: entered });
-      callback = null;
-      showLogin();
-      notice('پاس ورڈ محفوظ ہوگیا۔ اب لاگ اِن کریں۔');
-      return;
-    }
     await api('auth', { action: 'login', password: entered });
     location.replace('/admin/');
   } catch (error) {
@@ -155,17 +137,8 @@ find('login-form').addEventListener('submit', async (event) => {
   }
 });
 
-find('recovery-button').addEventListener('click', async (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
-  try {
-    await api('auth', { action: 'request-recovery' });
-    notice('پاس ورڈ بحال کرنے کے لیے اپنے ایڈمن ای میل کا ان باکس دیکھیں۔');
-  } catch (error) {
-    report(error);
-  } finally {
-    button.disabled = false;
-  }
+find('recovery-button').addEventListener('click', () => {
+  notice('ایڈمن پاس ورڈ Netlify کی محفوظ سیٹنگز میں رکھا گیا ہے۔ اسے بدلنے کے لیے Netlify میں ADMIN_PASSWORD اپڈیٹ کریں۔');
 });
 
 find('logout').addEventListener('click', async (event) => {
@@ -267,16 +240,11 @@ find('legacy-form').addEventListener('submit', async (event) => {
   }
 });
 
-if (callback) {
+loadPanel().catch((error) => {
   showLogin();
-  notice();
-} else {
-  loadPanel().catch((error) => {
-    showLogin();
-    if (error.message === 'session') notice();
-    else report(error);
-  });
-}
+  if (error.message === 'session') notice();
+  else report(error);
+});
 
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
