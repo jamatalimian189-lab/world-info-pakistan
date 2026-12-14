@@ -2,15 +2,19 @@ import { randomUUID } from 'node:crypto';
 import { and, desc, eq } from 'drizzle-orm';
 import { connect } from '../../db/index.ts';
 import { posts } from '../../db/schema.ts';
-import { adminEmail, json, readAction, signedIn } from '../lib/admin.mjs';
+import { adminPassword, json, readAction, signedIn } from '../lib/admin.mjs';
 import { getLegacyContent, publishLegacyContent, validLegacyContent } from '../lib/legacy-content.mjs';
 
 export const config = { path: '/api/admin/posts' };
 
-export default async (request) => {
+export default async (request, context) => {
   if (!['GET', 'POST'].includes(request.method)) return json({ error: 'method' }, 405, { Allow: 'GET, POST' });
-  if (!adminEmail()) return json({ error: 'unavailable' }, 503);
-  if (!(await signedIn())) return json({ error: 'session' }, 401);
+  if (!adminPassword()) return json({ error: 'unavailable' }, 503);
+  try {
+    if (!(await signedIn(context))) return json({ error: 'session' }, 401);
+  } catch {
+    return json({ error: 'unavailable' }, 503);
+  }
 
   try {
     if (request.method === 'GET') {
